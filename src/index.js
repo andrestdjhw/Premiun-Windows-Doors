@@ -6,6 +6,7 @@ import LanguageToggle from "./components/LanguageToggle"
 import { applyLang, getInitialLang } from "./scripts/i18n"
 import { initHeroSlider, initReveal, initTilt } from "./scripts/effects"
 import { initCarousel3d } from "./scripts/carousel3d"
+import { initHeroVideo, initVideoFeature } from "./scripts/video-feature"
 import { initAutoSubmit, initEmailForms } from "./scripts/forms"
 import { initFaqSearch } from "./scripts/faqs"
 import { initProductPage } from "./scripts/product"
@@ -26,6 +27,8 @@ initReveal()
 initTilt()
 initHeroSlider()
 initCarousel3d()
+initVideoFeature()
+initHeroVideo()
 initEmailForms()
 initAutoSubmit()
 initFaqSearch()

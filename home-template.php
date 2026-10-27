@@ -16,7 +16,7 @@ get_header(); ?>
 
 <main id="content">
   <?php
-  $sections = array('hero', 'series', 'products', 'solutions', 'capability', 'manufacturing', 'professionals', 'projects', 'confidence');
+  $sections = array('hero', 'video', 'series', 'products', 'solutions', 'capability', 'manufacturing', 'professionals', 'projects', 'confidence');
   // Capability y Manufacturing forman un solo bloque oscuro: el timeline se funde hacia abajo con Manufacturing.
   $section_args = array('capability' => array('join' => 'bottom'));
 

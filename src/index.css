@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Pantallas bajas (laptops 768–900px de alto): compacta el hero para que hero + franja quepan en el viewport. */
+@custom-variant short (@media (max-height: 940px));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
