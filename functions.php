@@ -1,21 +1,50 @@
 <?php
 
-function boilerplate_load_assets() {
+function pwd_load_assets() {
   wp_enqueue_style('pwd-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap', array(), null);
   $asset = include get_theme_file_path('/build/index.asset.php');
   wp_enqueue_script('ourmainjs', get_theme_file_uri('/build/index.js'), $asset['dependencies'], $asset['version'], true);
   wp_enqueue_style('ourmaincss', get_theme_file_uri('/build/index.css'), array(), filemtime(get_theme_file_path('/build/index.css')));
 }
 
-add_action('wp_enqueue_scripts', 'boilerplate_load_assets');
+add_action('wp_enqueue_scripts', 'pwd_load_assets');
 
-function boilerplate_add_support() {
+function pwd_add_support() {
   add_theme_support('title-tag');
   add_theme_support('post-thumbnails');
   add_theme_support('custom-logo');
 }
 
-add_action('after_setup_theme', 'boilerplate_add_support');
+add_action('after_setup_theme', 'pwd_add_support');
+
+// Corrección única del nombre del sitio: "Premiun" → "Premium" (Ajustes → Generales). El logo del navbar usa este título.
+add_action('init', function () {
+  if (get_option('pwd_site_name_version') === '1') return;
+  $name = get_option('blogname');
+  if (stripos($name, 'premiun') !== false) {
+    update_option('blogname', str_ireplace('Premiun', 'Premium', $name));
+  }
+  update_option('pwd_site_name_version', '1');
+});
+
+// La carpeta del tema se llamaba premiun_windows_doors; al activar la nueva conserva sus ajustes (logo, menús…).
+add_action('after_switch_theme', function () {
+  $old = get_option('theme_mods_premiun_windows_doors');
+  if ($old && !get_option('theme_mods_' . get_option('stylesheet'))) {
+    update_option('theme_mods_' . get_option('stylesheet'), $old);
+  }
+});
+
+// UpdraftPlus: el backup de temas no incluye las carpetas de desarrollo de este tema (node_modules pesa ~600 MB).
+add_filter('updraftplus_exclude_directory', function ($exclude, $dir) {
+  $dir = untrailingslashit(wp_normalize_path($dir));
+  foreach (array_unique(array(get_stylesheet_directory(), realpath(get_stylesheet_directory()))) as $theme_dir) {
+    if (!$theme_dir) continue;
+    $theme_dir = wp_normalize_path($theme_dir);
+    if ($dir === $theme_dir . '/node_modules' || $dir === $theme_dir . '/.git') return true;
+  }
+  return $exclude;
+}, 10, 2);
 
 // Datos que recibe el componente React del Navbar (header.php → #navbar-root).
 function pwd_navbar_config() {
@@ -374,14 +403,16 @@ function pwd_reveal($index = 0, $step = 100) {
 }
 
 // Atributos de un formulario enviado con EmailJS (src/scripts/forms.js).
-// Las credenciales se definen en wp-config.php (no se versionan con el tema):
-//   define('PWD_EMAILJS_PUBLIC_KEY', '...');
-//   define('PWD_EMAILJS_SERVICE_ID', '...');
-//   define('PWD_EMAILJS_PROJECT_TEMPLATE_ID', '...');   // formulario de proyecto (Developers & GCs)
-//   define('PWD_EMAILJS_NEWSLETTER_TEMPLATE_ID', '...'); // suscripción opcional (Brochures)
-//   define('PWD_EMAILJS_GENERAL_TEMPLATE_ID', '...');    // resto de formularios (quote, contacto, servicio, soporte,
-//                                                         // dealers). Variables: {{form_name}}, {{summary}}, {{email}}, {{name}}, {{page_url}}
-// Sin credenciales, el formulario se muestra pero avisa que no está configurado.
+// Las credenciales se definen en wp-config.php (no se versionan con el tema). Bastan las tres primeras:
+//   define('PWD_EMAILJS_PUBLIC_KEY', '...');           // EmailJS → Account → General → Public Key
+//   define('PWD_EMAILJS_SERVICE_ID', '...');           // EmailJS → Email Services
+//   define('PWD_EMAILJS_GENERAL_TEMPLATE_ID', '...');  // plantilla común a los 8 formularios. Variables:
+//                                                      // {{form_name}}, {{summary}}, {{email}}, {{name}}, {{page_url}}
+//   define('PWD_RECAPTCHA_SITE_KEY', '...');           // captcha (Google reCAPTCHA v2 "I'm not a robot")
+// La plantilla general se puede sustituir por formulario con PWD_EMAILJS_{CONTACT|QUOTE|SERVICE|SUPPORT|DEALER|
+// PROJECT|NEWSLETTER}_TEMPLATE_ID. El captcha lo valida EmailJS: en la plantilla, Settings → "Enable reCAPTCHA V2
+// verification" con la Secret Key del mismo sitio de reCAPTCHA.
+// Sin credenciales, el formulario se muestra pero avisa que no está configurado (y se avisa en el admin).
 function pwd_emailjs_attrs($template_constant, $form_name, $success_message = '') {
   $attrs = array(
     'data-emailjs-form' => $form_name,
@@ -390,6 +421,7 @@ function pwd_emailjs_attrs($template_constant, $form_name, $success_message = ''
     'data-service-id' => defined('PWD_EMAILJS_SERVICE_ID') ? PWD_EMAILJS_SERVICE_ID : '',
     // Sin plantilla propia, usa la general (PWD_EMAILJS_GENERAL_TEMPLATE_ID).
     'data-template-id' => defined($template_constant) ? constant($template_constant) : (defined('PWD_EMAILJS_GENERAL_TEMPLATE_ID') ? PWD_EMAILJS_GENERAL_TEMPLATE_ID : ''),
+    'data-recaptcha-key' => defined('PWD_RECAPTCHA_SITE_KEY') ? PWD_RECAPTCHA_SITE_KEY : '',
     'data-fallback-email' => pwd_contact_info()['email'],
   );
 
@@ -397,6 +429,27 @@ function pwd_emailjs_attrs($template_constant, $form_name, $success_message = ''
     return sprintf('%s="%s"', $key, esc_attr($value));
   }, array_keys($attrs), $attrs));
 }
+
+// Contenedor del captcha dentro de un formulario; forms.js carga reCAPTCHA y lo dibuja ahí.
+// $theme: light | dark (fondos oscuros).
+function pwd_captcha($class = 'mt-8', $theme = 'light') {
+  if (!defined('PWD_RECAPTCHA_SITE_KEY') || !PWD_RECAPTCHA_SITE_KEY) return '';
+  return sprintf('<div data-captcha data-theme="%s" class="%s"></div>', esc_attr($theme), esc_attr($class));
+}
+
+// Aviso en el admin mientras falten las credenciales de los formularios.
+add_action('admin_notices', function () {
+  if (!current_user_can('manage_options')) return;
+  $missing = array_filter(
+    array('PWD_EMAILJS_PUBLIC_KEY', 'PWD_EMAILJS_SERVICE_ID', 'PWD_EMAILJS_GENERAL_TEMPLATE_ID', 'PWD_RECAPTCHA_SITE_KEY'),
+    function ($constant) { return !defined($constant) || !constant($constant); }
+  );
+  if (!$missing) return;
+  printf(
+    '<div class="notice notice-warning"><p><strong>Premium Windows &amp; Doors:</strong> website forms are not fully configured. Define in wp-config.php: <code>%s</code>.</p></div>',
+    implode('</code>, <code>', array_map('esc_html', $missing))
+  );
+});
 
 // Biblioteca técnica (/resources/technical/): los PDFs se suben a la Media Library y se clasifican
 // con estas taxonomías (Medios → editar archivo → "Editar más detalles"). Solo se listan los PDFs

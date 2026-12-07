@@ -110,6 +110,8 @@ $select = function ($name, $text) use ($input, $label, $select_options) {
         </span>
       </label>
 
+      <?php echo pwd_captcha(); ?>
+
       <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" class="btn-sweep group inline-flex justify-center rounded-sm bg-brand-800 px-7 py-3.5 text-[15px] font-medium text-white shadow-sm disabled:cursor-wait disabled:opacity-60">
           <span class="inline-flex items-center gap-2">

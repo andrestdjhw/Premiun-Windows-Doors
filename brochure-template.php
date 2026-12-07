@@ -15,6 +15,13 @@ pwd_seo(
   '/resources/brochures/'
 );
 
+// Mientras no haya brochures en PDF (tipo "Brochure"), la página no promete descargas de brochures.
+$has_brochures = (bool) get_posts(array(
+  'post_type' => 'attachment', 'post_status' => 'inherit', 'post_mime_type' => 'application/pdf',
+  'posts_per_page' => 1, 'fields' => 'ids',
+  'tax_query' => array(array('taxonomy' => 'pwd_doc_type', 'field' => 'slug', 'terms' => 'brochure')),
+));
+
 get_header(); ?>
 
 <main id="content">
@@ -25,10 +32,12 @@ get_header(); ?>
       array('Product Literature,', 'light'),
       array('Ready When You Need It.', 'accent'),
     ),
-    'text' => 'Download current brochures and series literature directly, no form required.',
+    'text' => $has_brochures
+      ? 'Download current brochures and series literature directly, no form required.'
+      : 'Series literature and technical documents for every Premium series, with direct downloads and no form required.',
     'image' => array('1024' => '2026/09/Timeless_Series.jpg'),
     'buttons' => array(
-      array('Browse Brochures', '#brochures', 'light'),
+      array($has_brochures ? 'Browse Brochures' : 'Browse Literature', '#brochures', 'light'),
       array('Technical Resources', home_url('/resources/technical/'), 'outline-light'),
     ),
   ));

@@ -1,12 +1,40 @@
 // Envío de formularios con EmailJS (API REST, sin librería).
 // Cada <form data-emailjs-form> trae sus credenciales en data-* desde pwd_emailjs_attrs().
+// Antispam: honeypot (campo "website") + Google reCAPTCHA v2 en <div data-captcha> (pwd_captcha()).
+// EmailJS valida el token (g-recaptcha-response) con la Secret Key configurada en la plantilla.
 const EMAILJS_ENDPOINT = "https://api.emailjs.com/api/v1.0/email/send"
+const RECAPTCHA_FIELD = "g-recaptcha-response"
+const captchaWidgets = new WeakMap() // form → id del widget de reCAPTCHA
+
+// Carga reCAPTCHA una sola vez y dibuja un widget por formulario.
+function initCaptchas(forms) {
+  const targets = forms.filter(form => form.dataset.recaptchaKey && form.querySelector("[data-captcha]"))
+  if (!targets.length) return
+
+  window.pwdRecaptchaReady = () => {
+    targets.forEach(form => {
+      const el = form.querySelector("[data-captcha]")
+      const id = window.grecaptcha.render(el, {
+        sitekey: form.dataset.recaptchaKey,
+        theme: el.dataset.theme || "light",
+        hl: document.documentElement.lang?.startsWith("es") ? "es" : "en",
+      })
+      captchaWidgets.set(form, id)
+    })
+  }
+
+  const script = document.createElement("script")
+  script.src = "https://www.google.com/recaptcha/api.js?onload=pwdRecaptchaReady&render=explicit"
+  script.async = true
+  script.defer = true
+  document.head.appendChild(script)
+}
 
 // Junta los campos del formulario; los grupos de checkboxes se unen con comas.
 function collectParams(form) {
   const params = {}
   new FormData(form).forEach((value, key) => {
-    if (key === "website") return // honeypot
+    if (key === "website" || key === RECAPTCHA_FIELD) return // honeypot / token del captcha
     params[key] = params[key] ? `${params[key]}, ${value}` : value
   })
   // Resumen legible para la plantilla general de EmailJS ({{summary}}): una línea "Etiqueta: valor" por campo.
@@ -43,6 +71,18 @@ async function handleSubmit(e) {
     return
   }
 
+  // Con captcha configurado, no se envía hasta que la persona lo complete.
+  const params = collectParams(form)
+  if (form.dataset.recaptchaKey) {
+    const widget = captchaWidgets.get(form)
+    const token = widget !== undefined && window.grecaptcha ? window.grecaptcha.getResponse(widget) : ""
+    if (!token) {
+      setStatus(form, "error", "Please confirm you are not a robot.")
+      return
+    }
+    params[RECAPTCHA_FIELD] = token
+  }
+
   button.disabled = true
   setStatus(form, "info", "Sending…")
 
@@ -54,7 +94,7 @@ async function handleSubmit(e) {
         service_id: serviceId,
         template_id: templateId,
         user_id: publicKey,
-        template_params: collectParams(form),
+        template_params: params,
       }),
     })
     if (!response.ok) throw new Error(await response.text())
@@ -66,11 +106,15 @@ async function handleSubmit(e) {
     setStatus(form, "error", errorMessage)
   } finally {
     button.disabled = false
+    // Cada token sirve una sola vez.
+    if (captchaWidgets.has(form)) window.grecaptcha.reset(captchaWidgets.get(form))
   }
 }
 
 export function initEmailForms() {
-  document.querySelectorAll("form[data-emailjs-form]").forEach(form => form.addEventListener("submit", handleSubmit))
+  const forms = [...document.querySelectorAll("form[data-emailjs-form]")]
+  forms.forEach(form => form.addEventListener("submit", handleSubmit))
+  initCaptchas(forms)
 }
 
 // Formularios de filtros (<form data-autosubmit>): se envían al cambiar un select.

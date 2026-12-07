@@ -35,6 +35,8 @@ $input = 'block w-full rounded-sm border border-white/20 bg-white/10 px-4 py-3 t
         </span>
       </label>
 
+      <?php echo pwd_captcha('mt-4', 'dark'); ?>
+
       <p data-form-status role="status" aria-live="polite" hidden class="mt-4 text-sm font-medium data-[type=error]:text-red-300 data-[type=info]:text-white/70 data-[type=success]:text-emerald-300"></p>
     </form>
   </div>

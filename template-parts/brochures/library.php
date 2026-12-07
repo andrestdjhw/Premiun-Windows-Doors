@@ -29,13 +29,23 @@ foreach ($brochures as $brochure) {
   }
   foreach ($slugs as $slug) $by_series[$slug][] = $brochure;
 }
+
+// Documentos técnicos (planos, guías, garantías) por serie: se ofrecen mientras la serie no tenga brochure en PDF.
+$doc_counts = array();
+foreach (get_terms(array('taxonomy' => 'pwd_series', 'hide_empty' => false)) as $term) {
+  $doc_counts[$term->slug] = (int) $term->count;
+}
+
+$intro = $brochures
+  ? 'Open or download any brochure directly. No sign-up needed.'
+  : 'Explore each series and download its technical documents directly, no sign-up needed. Printed brochures are available on request.';
 ?>
 <section id="brochures" class="scroll-mt-28 bg-white py-20 lg:py-28">
   <div class="site-container">
     <div <?php echo pwd_reveal(); ?> class="max-w-2xl">
       <p class="eyebrow text-brand-600">Series literature</p>
-      <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-900 lg:text-4xl">Brochures by series</h2>
-      <p class="mt-4 text-lg leading-relaxed text-slate-600">Open or download any brochure directly. No sign-up needed.</p>
+      <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-900 lg:text-4xl"><?php echo $brochures ? 'Brochures by series' : 'Literature by series'; ?></h2>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600"><?php echo esc_html($intro); ?></p>
     </div>
 
     <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -48,9 +58,15 @@ foreach ($brochures as $brochure) {
             <div class="mt-auto space-y-2 pt-6">
               <?php if ($files) : ?>
                 <?php foreach ($files as $file) echo pwd_download_button($file->ID, count($files) > 1 ? get_the_title($file) : 'Download PDF', 'w-full'); ?>
-              <?php else : ?>
-                <p class="text-sm text-slate-500">Brochure coming soon.</p>
-                <?php echo pwd_arrow_link('View series', home_url('/series/' . $item['slug'] . '/'), 'text-sm text-brand-700 hover:text-brand-900'); ?>
+              <?php else : $count = $doc_counts[$item['slug']] ?? 0; ?>
+                <?php if ($count) : ?>
+                  <p class="text-sm text-slate-500"><?php echo esc_html(sprintf(_n('%d technical document', '%d technical documents', $count), $count)); ?></p>
+                  <?php echo pwd_button('Technical Documents', home_url('/resources/technical/?series=' . $item['slug'] . '#documents'), 'primary', false); ?>
+                <?php endif; ?>
+                <div class="flex flex-col gap-1.5 pt-2">
+                  <?php echo pwd_arrow_link('View series', home_url('/series/' . $item['slug'] . '/'), 'text-sm text-brand-700 hover:text-brand-900'); ?>
+                  <?php echo pwd_arrow_link('Request brochure', home_url('/contact/#message'), 'text-sm text-brand-700 hover:text-brand-900'); ?>
+                </div>
               <?php endif; ?>
             </div>
           </div>

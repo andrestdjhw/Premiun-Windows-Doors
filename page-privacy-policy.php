@@ -1,5 +1,11 @@
 <?php
 // Página Privacy Policy (slug: privacy-policy). La crea pwd_ensure_legal_pages().
+pwd_seo(
+  'Privacy Policy | Premium Windows & Doors',
+  'Learn how Premium Windows & Doors collects, uses and protects the personal information you share through our website and forms, and how to exercise your privacy rights.',
+  '/privacy-policy/'
+);
+
 get_header();
 
 $c = pwd_contact_info();
@@ -47,11 +53,12 @@ HTML
   ),
   array(
     'id' => 'website-forms-emailjs',
-    'title' => 'Website Forms and EmailJS',
+    'title' => 'Website Forms, EmailJS and reCAPTCHA',
     'content' => <<<HTML
 <p>Our website forms are powered by <strong>EmailJS</strong>, a third-party email delivery service. When you submit a form, the information you enter is sent directly from your browser to EmailJS, which delivers it to our team by email. Our website does not store form submissions in its own database.</p>
 <p>EmailJS acts as a service provider on our behalf and processes your information only to deliver your message to us. EmailJS may keep a temporary record of sent messages as part of its service. You can learn more in the <a href="https://www.emailjs.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">EmailJS Privacy Policy</a>.</p>
 <p>Once your message reaches us, it is stored in our business email systems and handled according to this Privacy Policy.</p>
+<p>To protect our forms from spam, we use <strong>Google reCAPTCHA</strong>. reCAPTCHA collects hardware and software information, such as device and application data, and sends it to Google to verify that a form is being submitted by a person. Use of reCAPTCHA is subject to the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</p>
 HTML
   ),
   array(
@@ -60,7 +67,7 @@ HTML
     'content' => <<<HTML
 <p><strong>We do not sell your personal information, and we do not share it for cross-context behavioral advertising.</strong> We only share personal information in the following situations:</p>
 <ul>
-  <li><strong>Service providers</strong> that help us operate our business and website, such as EmailJS (form delivery), web hosting and email providers. They may only use the information to provide services to us.</li>
+  <li><strong>Service providers</strong> that help us operate our business and website, such as EmailJS (form delivery), Google reCAPTCHA (spam protection), web hosting and email providers. They may only use the information to provide services to us.</li>
   <li><strong>Authorized dealers and installation partners</strong>, when needed to respond to your request, prepare a quote or complete your project in your area.</li>
   <li><strong>Legal and safety reasons</strong>, when required by law, subpoena or court order, or to protect the rights, property or safety of our company, our customers or others.</li>
   <li><strong>Business transfers</strong>, as part of a merger, acquisition or sale of assets, in which case your information remains subject to this policy.</li>

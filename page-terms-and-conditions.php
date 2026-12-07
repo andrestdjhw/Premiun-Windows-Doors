@@ -1,5 +1,11 @@
 <?php
 // Página Terms & Conditions (slug: terms-and-conditions). La crea pwd_ensure_legal_pages().
+pwd_seo(
+  'Terms & Conditions | Premium Windows & Doors',
+  'Terms and conditions for using the Premium Windows & Doors website, including form submissions, product information, intellectual property and limitations of liability.',
+  '/terms-and-conditions/'
+);
+
 get_header();
 
 $c = pwd_contact_info();
