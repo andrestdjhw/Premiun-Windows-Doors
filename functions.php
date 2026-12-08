@@ -412,7 +412,7 @@ function pwd_reveal($index = 0, $step = 100) {
 // La plantilla general se puede sustituir por formulario con PWD_EMAILJS_{CONTACT|QUOTE|SERVICE|SUPPORT|DEALER|
 // PROJECT|NEWSLETTER}_TEMPLATE_ID. El captcha lo valida EmailJS: en la plantilla, Settings → "Enable reCAPTCHA V2
 // verification" con la Secret Key del mismo sitio de reCAPTCHA.
-// Sin credenciales, el formulario se muestra pero avisa que no está configurado (y se avisa en el admin).
+// Sin credenciales, el formulario se muestra pero avisa que no está configurado.
 function pwd_emailjs_attrs($template_constant, $form_name, $success_message = '') {
   $attrs = array(
     'data-emailjs-form' => $form_name,
@@ -436,20 +436,6 @@ function pwd_captcha($class = 'mt-8', $theme = 'light') {
   if (!defined('PWD_RECAPTCHA_SITE_KEY') || !PWD_RECAPTCHA_SITE_KEY) return '';
   return sprintf('<div data-captcha data-theme="%s" class="%s"></div>', esc_attr($theme), esc_attr($class));
 }
-
-// Aviso en el admin mientras falten las credenciales de los formularios.
-add_action('admin_notices', function () {
-  if (!current_user_can('manage_options')) return;
-  $missing = array_filter(
-    array('PWD_EMAILJS_PUBLIC_KEY', 'PWD_EMAILJS_SERVICE_ID', 'PWD_EMAILJS_GENERAL_TEMPLATE_ID', 'PWD_RECAPTCHA_SITE_KEY'),
-    function ($constant) { return !defined($constant) || !constant($constant); }
-  );
-  if (!$missing) return;
-  printf(
-    '<div class="notice notice-warning"><p><strong>Premium Windows &amp; Doors:</strong> website forms are not fully configured. Define in wp-config.php: <code>%s</code>.</p></div>',
-    implode('</code>, <code>', array_map('esc_html', $missing))
-  );
-});
 
 // Biblioteca técnica (/resources/technical/): los PDFs se suben a la Media Library y se clasifican
 // con estas taxonomías (Medios → editar archivo → "Editar más detalles"). Solo se listan los PDFs
