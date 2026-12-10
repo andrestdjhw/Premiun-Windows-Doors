@@ -105,6 +105,8 @@ export default {
       '<span class="font-light">Ventanas y puertas</span> <span class="block font-bold text-brand-300">de alto desempeño.</span> <span class="block font-medium">Fabricadas en California.</span>',
     "about.hero.title":
       '<span class="block font-light">Fabricando</span> <span class="block font-bold text-brand-300">ventanas y puertas</span> <span class="block font-medium">en California desde 2001.</span>',
+    "legal.translation":
+      "Esta es una traducción de cortesía. En caso de diferencias, prevalece la versión en inglés. Si tiene preguntas, escríbanos a <a href=\"mailto:info@premiumwindows.com\" class=\"font-medium text-brand-700 underline\">info@premiumwindows.com</a>.",
     "legal.english-only":
       "Este documento legal está disponible solo en inglés. Si tiene preguntas, escríbanos a <a href=\"mailto:info@premiumwindows.com\" class=\"font-medium text-brand-700 underline\">info@premiumwindows.com</a>.",
   },

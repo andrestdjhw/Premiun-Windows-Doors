@@ -2,7 +2,7 @@
 // Página Terms & Conditions (slug: terms-and-conditions). La crea pwd_ensure_legal_pages().
 pwd_seo(
   'Terms & Conditions | Premium Windows & Doors',
-  'Terms and conditions for using the Premium Windows & Doors website, including form submissions, product information, intellectual property and limitations of liability.',
+  'Terms for using the Premium Windows & Doors website, including form submissions, product information, intellectual property and liability limits.',
   '/terms-and-conditions/'
 );
 
@@ -131,12 +131,132 @@ HTML
   ),
 );
 
+// Traducción de cortesía al español (mismos id de sección). Si cambia el texto en inglés, actualizar también aquí.
+$sections_es = array(
+  array(
+    'id' => 'acceptance',
+    'title' => 'Aceptación de estos Términos',
+    'content' => <<<HTML
+<p>Estos Términos y condiciones ("Términos") rigen el uso del sitio web de {$company} (el "Sitio web"). Al acceder al Sitio web o usarlo, usted acepta estos Términos y nuestra <a href="{$privacy_url}">Política de privacidad</a>. Si no está de acuerdo, le pedimos no usar el Sitio web.</p>
+<p>En estos Términos, "nosotros" y "nuestro" se refieren a {$company}, y "usted" se refiere a cualquier persona o empresa que use el Sitio web.</p>
+HTML
+  ),
+  array(
+    'id' => 'use-of-website',
+    'title' => 'Uso del Sitio web',
+    'content' => <<<HTML
+<p>Puede usar el Sitio web solo con fines lícitos, como conocer nuestros productos, solicitar cotizaciones, consultar recursos y comunicarse con nuestro equipo. Usted se compromete a no:</p>
+<ul>
+  <li>Usar el Sitio web de cualquier forma que infrinja las leyes o los reglamentos aplicables;</li>
+  <li>Enviar información falsa, engañosa o fraudulenta, ni hacerse pasar por otra persona o empresa;</li>
+  <li>Enviar spam, publicidad no solicitada o envíos automatizados a través de nuestros formularios;</li>
+  <li>Intentar acceder sin autorización al Sitio web, a sus servidores o a cualquier sistema conectado;</li>
+  <li>Introducir virus, malware o cualquier otro código dañino;</li>
+  <li>Extraer, copiar o recolectar contenido o datos del Sitio web por medios automatizados sin nuestro permiso por escrito.</li>
+</ul>
+HTML
+  ),
+  array(
+    'id' => 'forms-submissions',
+    'title' => 'Formularios y envíos',
+    'content' => <<<HTML
+<p>Cuando envía un formulario en el Sitio web, como una solicitud de cotización, un formulario de contacto, una solicitud de servicio o una solicitud para ser dealer, usted declara que la información que proporciona es exacta y completa y que está autorizado para compartirla.</p>
+<p>Nuestros formularios se envían a través de <strong>EmailJS</strong>, un servicio externo de correo electrónico. Al enviar un formulario, usted reconoce que su información se transmitirá a nuestro equipo a través de EmailJS, como se describe en nuestra <a href="{$privacy_url}">Política de privacidad</a>.</p>
+<p>Al proporcionar su correo electrónico y su número de teléfono, usted acepta que podamos comunicarnos con usted por correo o por teléfono sobre su solicitud. Enviar un formulario no crea una relación de cliente, de dealer ni comercial, y podemos rechazar cualquier solicitud a nuestro criterio.</p>
+HTML
+  ),
+  array(
+    'id' => 'quotes-products-pricing',
+    'title' => 'Cotizaciones, productos y precios',
+    'content' => <<<HTML
+<p>Las descripciones, imágenes, especificaciones, valores de desempeño, colores y acabados de los productos que se muestran en el Sitio web son información general. Los productos reales pueden variar, y podemos cambiar las líneas de productos, las especificaciones y la disponibilidad en cualquier momento y sin previo aviso.</p>
+<p>Cualquier cotización, estimación o información de precios que se proporcione a través del Sitio web o como respuesta a un formulario <strong>no es una oferta vinculante</strong>. Las cotizaciones están sujetas a las medidas finales, la revisión del proyecto, la disponibilidad de los productos y la confirmación por escrito. Todas las ventas se rigen exclusivamente por el contrato de venta por escrito, la confirmación del pedido y los documentos de garantía aplicables que se entreguen al momento de la compra.</p>
+HTML
+  ),
+  array(
+    'id' => 'warranty',
+    'title' => 'Información de garantía',
+    'content' => <<<HTML
+<p>Las garantías de los productos se otorgan únicamente mediante los documentos de garantía por escrito que correspondan a cada producto. La información de garantía del Sitio web es un resumen para su comodidad y no modifica, amplía ni sustituye los términos de la garantía escrita aplicable.</p>
+HTML
+  ),
+  array(
+    'id' => 'intellectual-property',
+    'title' => 'Propiedad intelectual',
+    'content' => <<<HTML
+<p>Todo el contenido del Sitio web, incluidos textos, imágenes, logotipos, nombres de productos, planos, catálogos, folletos, documentos técnicos y diseño, es propiedad de {$company} o de sus licenciantes y está protegido por las leyes de derechos de autor, de marcas y otras.</p>
+<p>Puede ver y descargar materiales para su uso personal o para evaluar y especificar nuestros productos en sus proyectos. Fuera de eso, no puede copiar, modificar, distribuir, vender ni mostrar públicamente ningún contenido sin nuestro permiso previo por escrito.</p>
+HTML
+  ),
+  array(
+    'id' => 'third-party-links',
+    'title' => 'Enlaces y servicios de terceros',
+    'content' => <<<HTML
+<p>El Sitio web puede incluir enlaces a sitios y servicios de terceros, como Google Maps, redes sociales, el Better Business Bureau y portales de socios. Estos enlaces se ofrecen para su comodidad. No controlamos su contenido, sus políticas ni sus prácticas y no somos responsables de ellos; su uso es bajo su propio riesgo y está sujeto a sus términos.</p>
+HTML
+  ),
+  array(
+    'id' => 'disclaimer',
+    'title' => 'Exclusión de garantías',
+    'content' => <<<HTML
+<p>El Sitio web y todo su contenido se ofrecen <strong>"tal cual" y "según disponibilidad"</strong>, sin garantías de ningún tipo, expresas o implícitas, incluidas las garantías de comerciabilidad, de idoneidad para un fin determinado y de no infracción. No garantizamos que el Sitio web funcione sin interrupciones ni errores o esté libre de componentes dañinos, ni que su información esté completa o actualizada.</p>
+<p>La información del Sitio web no constituye asesoría profesional, de ingeniería ni de cumplimiento de códigos. Consulte siempre a profesionales calificados y los códigos de construcción locales para su proyecto.</p>
+HTML
+  ),
+  array(
+    'id' => 'limitation-of-liability',
+    'title' => 'Limitación de responsabilidad',
+    'content' => <<<HTML
+<p>En la máxima medida permitida por la ley, {$company} y sus propietarios, empleados y socios no serán responsables de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de ninguna pérdida de ganancias, datos o negocio, que resulte de su uso del Sitio web o de la imposibilidad de usarlo, o que esté relacionado con ello, aunque se nos haya advertido de la posibilidad de tales daños.</p>
+<p>Nada en estos Términos limita una responsabilidad que no pueda limitarse conforme a la ley aplicable.</p>
+HTML
+  ),
+  array(
+    'id' => 'indemnification',
+    'title' => 'Indemnización',
+    'content' => <<<HTML
+<p>Usted se compromete a indemnizar y a mantener libre de responsabilidad a {$company} frente a cualquier reclamación, pérdida, daño y gasto, incluidos los honorarios razonables de abogados, que resulten del mal uso que usted haga del Sitio web, de su incumplimiento de estos Términos o de la violación de derechos de terceros.</p>
+HTML
+  ),
+  array(
+    'id' => 'governing-law',
+    'title' => 'Ley aplicable',
+    'content' => <<<HTML
+<p>Estos Términos se rigen por las leyes del Estado de California, sin tener en cuenta sus normas sobre conflictos de leyes. Cualquier controversia que surja de estos Términos o del Sitio web, o que esté relacionada con ellos, se presentará exclusivamente ante los tribunales estatales o federales ubicados en el Condado de Riverside, California, y usted acepta la jurisdicción de dichos tribunales.</p>
+HTML
+  ),
+  array(
+    'id' => 'changes',
+    'title' => 'Cambios a estos Términos',
+    'content' => <<<HTML
+<p>Podemos actualizar estos Términos de vez en cuando. Cuando lo hagamos, cambiaremos la fecha de "Última actualización" en la parte superior de esta página. Si sigue usando el Sitio web después de que se publiquen los cambios, significa que acepta los Términos actualizados.</p>
+<p>Si alguna disposición de estos Términos resulta inaplicable, las demás disposiciones seguirán plenamente vigentes.</p>
+HTML
+  ),
+  array(
+    'id' => 'contact-us',
+    'title' => 'Contáctenos',
+    'content' => <<<HTML
+<p>Si tiene preguntas sobre estos Términos, comuníquese con nosotros:</p>
+<p>
+  <strong>{$company}</strong><br>
+  {$address}<br>
+  Correo electrónico: <a href="mailto:{$email}">{$email}</a><br>
+  Teléfono: <a href="{$c['phoneHref']}">{$phone}</a>
+</p>
+HTML
+  ),
+);
+
 get_template_part('template-parts/legal-page', null, array(
   'title' => 'Terms & Conditions',
   'updated' => 'September 24, 2026',
   'intro' => 'Please read these Terms & Conditions carefully. They explain the rules for using our website, submitting forms and relying on the information we publish.',
   'sections' => $sections,
   'related' => array('label' => 'Privacy Policy', 'href' => home_url('/privacy-policy/')),
+  'intro_es' => 'Lea con atención estos Términos y condiciones. Explican las reglas para usar nuestro sitio web, enviar formularios y apoyarse en la información que publicamos.',
+  'sections_es' => $sections_es,
+  'related_es' => array('label' => 'Política de privacidad', 'href' => home_url('/privacy-policy/')),
 ));
 
 get_footer();

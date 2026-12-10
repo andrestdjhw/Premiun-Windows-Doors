@@ -35,6 +35,7 @@ $resources = array(
   array('icon' => 'file-badge', 'title' => 'Installation documents', 'href' => $docs('installation-guide')),
   array('icon' => 'shield-check', 'title' => 'Warranty', 'href' => '/warranty/'),
 );
+$resources = pwd_filter_technical_links($resources);
 ?>
 <section class="bg-white py-20 lg:py-28">
   <div class="site-container grid items-center gap-14 lg:grid-cols-12 lg:gap-16">

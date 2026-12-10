@@ -10,7 +10,7 @@
  */
 
 pwd_seo(
-  'About Premium Windows & Doors | California Manufacturer Since 2001',
+  'About Premium | California Manufacturer Since 2001',
   'Premium Windows & Doors has manufactured custom residential, commercial and multifamily window and door products in California since 2001.',
   '/about/'
 );

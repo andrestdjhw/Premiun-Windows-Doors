@@ -7,7 +7,7 @@
  */
 
 pwd_seo(
-  'For Professionals | Architects, Contractors & Dealers | Premium',
+  'For Architects, Contractors & Dealers | Premium',
   'Tools, technical documentation and support for architects, specifiers, developers, general contractors and dealers working with Premium windows and doors.',
   '/professionals/'
 );

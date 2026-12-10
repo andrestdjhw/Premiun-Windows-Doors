@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Energy-Efficient Windows & Doors | LoĒ³-366 Glass | Premium',
+  'Energy-Efficient Windows & Doors | Premium',
   'Premium windows and doors combine Cardinal LoĒ³-366 glass, argon gas, warm-edge spacers and NFRC-rated performance for year-round comfort and energy savings.',
   '/capabilities/energy-efficiency/'
 );

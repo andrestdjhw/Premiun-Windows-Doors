@@ -6,6 +6,7 @@ $resources = array(
   array('icon' => 'badge-check', 'title' => 'Glazing', 'href' => '/capabilities/customization/'),
   array('icon' => 'award', 'title' => 'Certifications', 'href' => '/resources/technical/?product=door&type=certification'),
 );
+$resources = pwd_filter_technical_links($resources);
 $solutions = array('Multifamily' => '/solutions/multifamily/', 'Commercial' => '/solutions/commercial/');
 ?>
 <section class="bg-white py-20 lg:py-28">

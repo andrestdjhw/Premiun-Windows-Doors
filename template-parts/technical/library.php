@@ -17,6 +17,23 @@ foreach ($taxonomies as $taxonomy => $config) {
   $tax_query[] = array('taxonomy' => $taxonomy, 'field' => 'slug', 'terms' => $value);
 }
 
+// Si los filtros no tienen documentos, en vez de una página vacía se muestran los más cercanos: se quitan
+// filtros de lo más específico a lo más general hasta encontrar documentos (y se avisa cuáles se quitaron).
+$shown = $active;
+$dropped = array();
+if ($active && !pwd_document_count($active + array('q' => $search))) {
+  foreach (array('type', 'frame', 'style', 'product', 'series') as $param) {
+    if (!isset($shown[$param])) continue;
+    $dropped[$param] = $shown[$param];
+    unset($shown[$param]);
+    if (pwd_document_count($shown + array('q' => $search))) break;
+  }
+  $tax_query = array('relation' => 'AND', array('taxonomy' => 'pwd_doc_type', 'operator' => 'EXISTS'));
+  foreach ($taxonomies as $taxonomy => $config) {
+    if (isset($shown[$config['param']])) $tax_query[] = array('taxonomy' => $taxonomy, 'field' => 'slug', 'terms' => $shown[$config['param']]);
+  }
+}
+
 $documents = new WP_Query(array(
   'post_type' => 'attachment',
   'post_status' => 'inherit',
@@ -28,6 +45,16 @@ $documents = new WP_Query(array(
   'order' => 'ASC',
   'tax_query' => $tax_query,
 ));
+
+// Nombres de los filtros quitados, ej. "Certification", "Multi-Fold".
+$dropped_names = array();
+foreach ($dropped as $param => $slug) {
+  foreach ($taxonomies as $taxonomy => $config) {
+    if ($config['param'] !== $param) continue;
+    $term = get_term_by('slug', $slug, $taxonomy);
+    if ($term) $dropped_names[] = $term->name;
+  }
+}
 
 $page_url = get_permalink();
 $has_filters = $active || $search;
@@ -55,7 +82,8 @@ $select = 'mt-2 block w-full rounded-sm border border-slate-300 bg-white px-3.5 
         </div>
 
         <?php foreach ($taxonomies as $taxonomy => $config) :
-          $terms = get_terms(array('taxonomy' => $taxonomy, 'hide_empty' => false));
+          // Solo opciones con documentos publicados (una opción vacía llevaría a una lista sin resultados).
+          $terms = get_terms(array('taxonomy' => $taxonomy, 'hide_empty' => true));
           // "Frame type where applicable": el filtro solo aparece si hay tipos cargados.
           if (is_wp_error($terms) || !$terms) continue; ?>
           <div class="mt-5">
@@ -80,6 +108,17 @@ $select = 'mt-2 block w-full rounded-sm border border-slate-300 bg-white px-3.5 
           <?php echo esc_html(sprintf(_n('%d document', '%d documents', $documents->found_posts), $documents->found_posts)); ?>
         </p>
       </div>
+
+      <?php if ($dropped_names && $documents->have_posts()) : ?>
+        <div role="status" class="mt-6 rounded-sm border-l-4 border-brand-600 bg-white p-5">
+          <p class="font-semibold text-slate-900">
+            <span>No documents online yet for:</span>
+            <span data-i18n-skip><?php echo esc_html(implode(' · ', $dropped_names)); ?></span>
+          </p>
+          <p class="mt-1 text-sm text-slate-600">Showing the closest documents instead. Our project-support team can send what you need.</p>
+          <div class="mt-3"><?php echo pwd_arrow_link('Request documents', home_url('/professionals/request-support/'), 'text-sm text-brand-700 hover:text-brand-900'); ?></div>
+        </div>
+      <?php endif; ?>
 
       <?php if ($documents->have_posts()) : ?>
         <ul class="mt-2 divide-y divide-slate-200">

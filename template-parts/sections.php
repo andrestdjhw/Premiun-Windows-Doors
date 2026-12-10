@@ -26,6 +26,8 @@ foreach ($sections as $section) :
   $bg = $section['bg'] ?? ($auto++ % 2 ? 'slate' : 'white');
   $dark = $bg === 'dark';
   $id = !empty($section['id']) ? sprintf(' id="%s"', esc_attr($section['id'])) : '';
+  // Cards que llevarían a la biblioteca técnica sin documentos no se muestran.
+  if (!empty($section['items']) && is_array($section['items'])) $section['items'] = pwd_filter_technical_links($section['items']);
   ?>
   <section<?php echo $id; ?> class="scroll-mt-28 py-20 lg:py-28 <?php echo $backgrounds[$bg]; ?>">
     <div class="site-container">

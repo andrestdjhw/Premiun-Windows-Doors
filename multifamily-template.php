@@ -25,10 +25,7 @@ get_header(); ?>
       array('More Than More Units.', 'accent'),
     ),
     // Foto real de obra (pwd_project_photos()).
-    'image' => array(
-      '1536' => '2026/10/foto_01_sin_marca-1536x1152.jpg',
-      '2000' => '2026/10/foto_01_sin_marca.jpg',
-    ),
+    'image' => array('1536' => pwd_project_photo('apartment-community-1')),
     'buttons' => array(
       array('Request Project Support', home_url('/professionals/project-support/'), 'light'),
       array('Technical Resources', home_url('/resources/technical/'), 'outline-light'),

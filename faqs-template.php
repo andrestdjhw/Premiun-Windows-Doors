@@ -54,7 +54,7 @@ $faq_groups = array(
     'items' => array(
       array(
         'Are Premium products certified?',
-        'Premium products carry AAMA and NFRC certifications or labels depending on series, model and configuration. <a href="/resources/technical/?type=certification">Find certification documents</a>.',
+        'Premium products carry AAMA and NFRC certifications or labels depending on series, model and configuration.' . (pwd_technical_link_ok('/resources/technical/?type=certification') ? ' <a href="/resources/technical/?type=certification">Find certification documents</a>.' : ' <a href="/capabilities/certifications/">Learn about the standards</a> or <a href="/professionals/request-support/">request certification documents</a> for your project.'),
       ),
       array(
         'Where can I find technical drawings and installation guides?',

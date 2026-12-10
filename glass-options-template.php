@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Window & Door Glass Options | LoĒ³-366, Laminated & Triple Pane | Premium',
+  'Window & Door Glass Options | LoĒ³-366 | Premium',
   'Cardinal LoĒ³-366 glass comes standard. Compare Dual, Dura (laminated) and Triple Pane glazing, privacy glass textures and Blinds + Glass by series.',
   '/capabilities/glass-options/'
 );

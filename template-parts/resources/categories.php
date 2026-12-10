@@ -25,6 +25,7 @@ $categories = array(
   array('icon' => 'factory', 'title' => 'Service Request', 'text' => 'Request service for an installed Premium window or door.', 'href' => '/service-request/', 'count' => null),
   array('icon' => 'badge-check', 'title' => 'FAQs', 'text' => 'Answers to common questions about products, ordering and support.', 'href' => '/faqs/', 'count' => null),
 );
+$categories = pwd_filter_technical_links($categories);
 ?>
 <section<?php if (!empty($args['id'])) printf(' id="%s"', esc_attr($args['id'])); ?> class="scroll-mt-28 bg-surface py-20 lg:py-28">
   <div class="site-container">

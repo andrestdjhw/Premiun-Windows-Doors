@@ -36,11 +36,11 @@ function pwd_gallery_data() {
 }
 
 // Proyectos reales (fotos de obra subidas 2026-10-12). Se usan en el slideshow del Home y en /projects/.
-// 'photos': archivos de uploads; el primero es la portada.
+// 'photos': fotos optimizadas en assets/images/projects/ (nombre sin extensión; ver pwd_project_photo()); la primera es
+// la portada. Salieron de uploads/2026/10/foto_0N_sin_marca.jpg e Image-1.png (renombradas en inglés y comprimidas).
 // PENDIENTE (cliente): nombre/ubicación de cada proyecto, series y productos instalados. 'scope' y
 // 'requirements' describen lo que se ve en las fotos y deben confirmarse.
 function pwd_project_photos() {
-  $u = '2026/10/';
   return array(
     array(
       'title' => 'Apartment Community',
@@ -48,7 +48,7 @@ function pwd_project_photos() {
       'application' => 'Multifamily',
       'scope' => 'Three-story apartment building with a ground-floor lobby.',
       'requirements' => 'Tall corner glazing and consistent units across every façade.',
-      'photos' => array($u . 'foto_01_sin_marca.jpg', $u . 'foto_02_sin_marca.jpg', $u . 'foto_04_sin_marca.jpg', $u . 'foto_05_sin_marca.jpg', $u . 'foto_03_sin_marca.jpg'),
+      'photos' => array('apartment-community-1', 'apartment-community-2', 'apartment-community-3', 'apartment-community-4', 'apartment-community-5'),
     ),
     array(
       'title' => 'Townhome Community',
@@ -56,7 +56,7 @@ function pwd_project_photos() {
       'application' => 'Multifamily',
       'scope' => 'New-construction townhome community.',
       'requirements' => 'Repeatable window packages across every home.',
-      'photos' => array($u . 'foto_06_sin_marca.jpg', $u . 'foto_07_sin_marca.jpg', $u . 'foto_08_sin_marca.jpg'),
+      'photos' => array('townhome-community-1', 'townhome-community-2', 'townhome-community-3'),
     ),
     array(
       'title' => 'Urban Townhomes',
@@ -64,9 +64,14 @@ function pwd_project_photos() {
       'application' => 'Multifamily',
       'scope' => 'Four-story townhomes with rooftop decks.',
       'requirements' => 'Coordinated openings across stacked floors.',
-      'photos' => array($u . 'Image-1.png'),
+      'photos' => array('urban-townhomes-1'),
     ),
   );
+}
+
+// URL de una foto de obra de assets/images/projects/. $size: large (hasta 1536 px) | small (hasta 800 px).
+function pwd_project_photo($name, $size = 'large') {
+  return get_theme_file_uri('/assets/images/projects/' . $name . ($size === 'small' ? '-800' : '') . '.jpg');
 }
 
 // Fotos de la planta en Corona (dron e interior, 2026-10-08). Pies de foto descriptivos, sin cifras.

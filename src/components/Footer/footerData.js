@@ -1,5 +1,6 @@
 // Columnas de enlaces del footer. Las rutas son relativas al home de WordPress.
-export function getFooterData({ homeUrl = "/" }) {
+// hasBlog (pwd_navbar_config()): el enlace al blog solo aparece cuando hay artículos publicados.
+export function getFooterData({ homeUrl = "/", hasBlog = true }) {
   const u = path => homeUrl.replace(/\/$/, "") + path
 
   const columns = [
@@ -42,7 +43,7 @@ export function getFooterData({ homeUrl = "/" }) {
         { label: "Projects", href: u("/projects/") },
         { label: "Capabilities", href: u("/about/#capabilities") },
         { label: "Resources", href: u("/about/#resources") },
-        { label: "Blog & News", href: u("/blog/") },
+        ...(hasBlog ? [{ label: "Blog & News", href: u("/blog/") }] : []),
         { label: "Contact", href: u("/contact/") },
       ],
     },

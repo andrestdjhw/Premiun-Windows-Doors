@@ -303,3 +303,10 @@
 .i18n-pending body {
   opacity: 0;
 }
+
+/* Contenido escrito en los dos idiomas (páginas legales): se muestra el bloque del idioma elegido.
+   header.php e i18n.js ponen <html lang="es"> al elegir español. */
+html[lang^="es"] [data-lang-block="en"],
+html:not([lang^="es"]) [data-lang-block="es"] {
+  display: none;
+}

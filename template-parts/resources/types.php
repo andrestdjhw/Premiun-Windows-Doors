@@ -9,7 +9,8 @@ $groups = array(
 <section class="bg-surface py-20 lg:py-24">
   <div class="site-container grid gap-12 lg:grid-cols-2 lg:gap-16">
     <?php foreach ($groups as $i => $group) :
-      $terms = get_terms(array('taxonomy' => $group['taxonomy'], 'hide_empty' => false));
+      // Solo tipos y series con documentos publicados.
+      $terms = get_terms(array('taxonomy' => $group['taxonomy'], 'hide_empty' => true));
       if (is_wp_error($terms) || !$terms) continue; ?>
       <div <?php echo pwd_reveal($i); ?>>
         <h2 class="text-2xl font-semibold tracking-tight text-slate-900"><?php echo esc_html($group['title']); ?></h2>

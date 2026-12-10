@@ -55,11 +55,13 @@ function pwd_navbar_config() {
     'imagesUrl' => get_theme_file_uri('/assets/images/nav/'),
     'uploadsUrl' => wp_upload_dir()['baseurl'] . '/',
     // Full color sobre fondo blanco (header, menú móvil); una tinta para fondos oscuros (footer, se invierte a blanco).
-    'logoUrl' => $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : get_theme_file_uri('/assets/images/brand/logo-horizontal-color.png'),
+    // Versiones de 560 px: el logo se ve a ~240 px como máximo (h-14), así alcanza para pantallas 2x.
+    'logoUrl' => $logo_id ? wp_get_attachment_image_url($logo_id, 'medium_large') : get_theme_file_uri('/assets/images/brand/logo-horizontal-color-560.png'),
     'markUrl' => get_theme_file_uri('/assets/images/brand/isotipo-mono.png'),
-    'logoMonoUrl' => $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : get_theme_file_uri('/assets/images/brand/logo-horizontal-mono.png'),
+    'logoMonoUrl' => $logo_id ? wp_get_attachment_image_url($logo_id, 'medium_large') : get_theme_file_uri('/assets/images/brand/logo-horizontal-mono-560.png'),
     'siteName' => html_entity_decode(get_bloginfo('name'), ENT_QUOTES),
     'quoteUrl' => home_url('/request-a-quote/'),
+    'hasBlog' => pwd_has_blog_posts(),
   );
 }
 
@@ -135,6 +137,7 @@ add_action('init', 'pwd_ensure_legal_pages');
 
 // URL de un archivo de la Media Library (ej. '2026/09/ZENITH_Series.jpg').
 function pwd_upload_url($file) {
+  if (preg_match('#^https?://#', $file)) return $file; // Ya es una URL (ej. una foto del tema).
   return wp_upload_dir()['baseurl'] . '/' . ltrim($file, '/');
 }
 
@@ -353,8 +356,11 @@ add_filter('document_title_separator', function () {
 });
 
 // Título y meta description de una plantilla (el tema no usa plugin de SEO).
-// Se llama antes de get_header().
-function pwd_seo($title, $description, $path = '/') {
+// Se llama antes de get_header(). $image: imagen al compartir (archivo de uploads o URL); por defecto, la de
+// pwd_og_image() en inc/seo.php.
+function pwd_seo($title, $description, $path = '/', $image = null) {
+  if ($image) pwd_og_image($image);
+
   add_filter('pre_get_document_title', function () use ($title) {
     return esc_html($title);
   });
@@ -369,6 +375,7 @@ function pwd_seo($title, $description, $path = '/') {
 
 // Botón CTA con la animación btn-sweep. Variantes: primary, outline, light, outline-light (fondos oscuros).
 function pwd_button($label, $href, $variant = 'primary', $arrow = true) {
+  if (!pwd_technical_link_ok($href)) return '';
   $variants = array(
     'primary' => 'bg-brand-800 text-white shadow-sm',
     'outline' => 'border border-brand-800 text-brand-800 [--sweep-color:var(--color-brand-800)] hover:text-white',
@@ -387,6 +394,7 @@ function pwd_button($label, $href, $variant = 'primary', $arrow = true) {
 
 // Enlace de texto con flecha.
 function pwd_arrow_link($label, $href, $class = 'text-brand-700 hover:text-brand-900') {
+  if (!pwd_technical_link_ok($href)) return '';
   return sprintf(
     '<a href="%s" class="group inline-flex items-center gap-2 font-medium transition-colors %s">%s%s</a>',
     esc_url($href),
@@ -454,6 +462,50 @@ function pwd_document_taxonomies() {
     // Tipos de marco "where applicable": sin términos por defecto, se agregan desde el admin.
     'pwd_frame_type' => array('label' => 'Frame type', 'param' => 'frame', 'terms' => array()),
   );
+}
+
+// Cuántos PDFs devuelve la biblioteca técnica para unos filtros (array param => slug, ej. array('type' => 'certification')).
+// Misma consulta que template-parts/technical/library.php. Se guarda por petición.
+function pwd_document_count($filters) {
+  static $cache = array();
+  $tax_query = array('relation' => 'AND', array('taxonomy' => 'pwd_doc_type', 'operator' => 'EXISTS'));
+  $params = array();
+  foreach (pwd_document_taxonomies() as $taxonomy => $config) {
+    if (empty($filters[$config['param']])) continue;
+    $params[$config['param']] = $filters[$config['param']];
+    $tax_query[] = array('taxonomy' => $taxonomy, 'field' => 'slug', 'terms' => sanitize_title($filters[$config['param']]));
+  }
+  $search = isset($filters['q']) ? (string) $filters['q'] : '';
+  $key = md5(wp_json_encode(array($params, $search)));
+  if (!isset($cache[$key])) {
+    $query = new WP_Query(array(
+      'post_type' => 'attachment',
+      'post_status' => 'inherit',
+      'post_mime_type' => 'application/pdf',
+      'posts_per_page' => 1,
+      'fields' => 'ids',
+      's' => $search,
+      'tax_query' => $tax_query,
+    ));
+    $cache[$key] = (int) $query->found_posts;
+  }
+  return $cache[$key];
+}
+
+// false si $href lleva a la biblioteca técnica con filtros que no tienen documentos (evita enlaces a
+// "No documents match these filters"). Cualquier otro enlace es válido. Lo usan pwd_button(),
+// pwd_arrow_link(), las cards y CTAs compartidas, así que un enlace aparece solo cuando se sube el PDF.
+function pwd_technical_link_ok($href) {
+  if (!$href || strpos($href, '/resources/technical/?') === false) return true;
+  parse_str((string) wp_parse_url(html_entity_decode($href), PHP_URL_QUERY), $filters);
+  return !$filters || pwd_document_count($filters) > 0;
+}
+
+// Filtra una lista de enlaces (cards, CTAs) quitando los que llevarían a la biblioteca sin resultados.
+function pwd_filter_technical_links($items, $key = 'href') {
+  return array_values(array_filter($items, function ($item) use ($key) {
+    return pwd_technical_link_ok(is_array($item) ? ($item[$key] ?? '') : $item);
+  }));
 }
 
 function pwd_register_document_taxonomies() {
@@ -554,6 +606,12 @@ function pwd_window_diagram($type, $class = 'h-24 w-auto') {
     $shapes[$type]
   );
 }
+
+// SEO técnico (noindex fuera de producción, sitemap, og:image, schema), analítica y encabezados de seguridad.
+require_once get_theme_file_path('/inc/seo.php');
+
+// Pantalla de acceso de WordPress con la marca de Premium.
+require_once get_theme_file_path('/inc/login.php');
 
 // Redirecciones 301 desde las URLs del sitio actual.
 require_once get_theme_file_path('/inc/redirects.php');

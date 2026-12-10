@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Custom Windows & Doors Manufacturer | Premium Windows & Doors',
+  'Custom Windows & Doors Manufacturer | Premium',
   'Custom windows and doors manufactured in Corona, California for residential, commercial and multifamily projects. Explore products and capabilities.'
 );
 

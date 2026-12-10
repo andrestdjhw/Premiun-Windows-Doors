@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Testing & Certifications | AAMA, NFRC & ASTM | Premium Windows & Doors',
+  'Testing & Certifications | AAMA, NFRC | Premium',
   'Premium windows and doors reference AAMA, NFRC and ASTM standards for structural, water, air and energy performance. Learn what each certification means.',
   '/capabilities/certifications/'
 );

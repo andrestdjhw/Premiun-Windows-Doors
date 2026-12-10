@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Project Support for Developers & Contractors | Premium Windows & Doors',
+  'Project Support for Developers & GCs | Premium',
   'Premium supports developers and general contractors from product selection and technical submittals through delivery, service and warranty.',
   '/professionals/project-support/'
 );

@@ -46,7 +46,7 @@ get_header(); ?>
       array('and doors in place.', 'accent'),
     ),
     'text' => 'Homes, apartments and hotels designed with Premium products. Filter by series or by window and door style.',
-    'image' => array('1536' => '2026/10/foto_06_sin_marca-1536x1152.jpg', '1800' => '2026/10/foto_06_sin_marca.jpg'),
+    'image' => array('1536' => pwd_project_photo('townhome-community-1')),
     'buttons' => array(
       array('View Projects', '#completed', 'light'),
       array('Browse the Gallery', '#gallery', 'outline-light'),
@@ -80,9 +80,9 @@ get_header(); ?>
             <ul <?php echo pwd_reveal(1, 150); ?> class="grid grid-cols-2 gap-3 lg:col-span-8 <?php echo count($photos) > 1 ? 'sm:grid-cols-4' : ''; ?>">
               <?php foreach ($photos as $i => $photo) : $cover = $i === 0; ?>
                 <li class="<?php echo $cover ? 'relative col-span-2 sm:row-span-2' : ''; ?>">
-                  <a href="<?php echo esc_url(pwd_upload_url($photo)); ?>" target="_blank" rel="noopener" class="group block h-full overflow-hidden rounded-sm bg-slate-200">
+                  <a href="<?php echo esc_url(pwd_project_photo($photo)); ?>" target="_blank" rel="noopener" class="group block h-full overflow-hidden rounded-sm bg-slate-200">
                     <img
-                      src="<?php echo esc_url(pwd_upload_sized($photo, $cover ? '1536x1152' : '768x576')); ?>"
+                      src="<?php echo esc_url(pwd_project_photo($photo, $cover ? 'large' : 'small')); ?>"
                       alt="<?php echo esc_attr(sprintf('%s, photo %d', $project['title'], $i + 1)); ?>"
                       loading="lazy"
                       decoding="async"

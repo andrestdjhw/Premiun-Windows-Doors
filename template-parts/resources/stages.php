@@ -10,6 +10,8 @@ $stages = array(
   array('title' => 'Install', 'image' => 'stage-install.jpg', 'links' => array('Installation Guides' => '/resources/technical/?type=installation-guide')),
   array('title' => 'Service', 'image' => 'stage-service.jpg', 'links' => array('Warranty' => '/warranty/', 'Service Request' => '/service-request/', 'FAQs' => '/faqs/')),
 );
+foreach ($stages as &$stage) $stage['links'] = array_filter($stage['links'], 'pwd_technical_link_ok');
+unset($stage);
 ?>
 <section class="bg-brand-gradient py-20 text-white lg:py-28">
   <div class="site-container">

@@ -10,7 +10,7 @@
  */
 
 pwd_seo(
-  'Custom Windows & Doors | Colors, Glass & Configurations | Premium',
+  'Custom Windows & Doors | Colors & Glass | Premium',
   'Explore custom window and door options including series-specific colors, glass, grids, hardware, frame systems and configurations.',
   '/capabilities/customization/'
 );

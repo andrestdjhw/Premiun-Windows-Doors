@@ -8,7 +8,7 @@
 
 pwd_seo(
   'Remodel & Renovation Windows & Doors | Premium',
-  'Made-to-order windows and doors for remodels and renovations, from larger indoor-outdoor openings to arch and special shape windows, manufactured in Corona, California.',
+  'Made-to-order windows and doors for remodels, from larger indoor-outdoor openings to arch and special shapes, manufactured in Corona, California.',
   '/solutions/remodel/'
 );
 

@@ -30,7 +30,7 @@ $trust = array(
       muted
       loop
       playsinline
-      preload="auto"
+      preload="metadata"
       poster="<?php echo esc_url($video['poster']); ?>"
       class="size-full object-cover"
     >
@@ -72,9 +72,10 @@ $trust = array(
 </section>
 
 <section aria-label="Why Premium" class="bg-linear-to-r from-brand-950 via-brand-900 to-brand-700 text-white">
-  <ul class="site-container grid grid-cols-1 divide-y divide-white/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+  <?php // Espacio para el selector EN/ES flotante (abajo a la derecha), que tapaba la última tarjeta: abajo en 2 columnas, a la derecha en 4. ?>
+  <ul class="site-container grid grid-cols-1 divide-y divide-white/15 sm:grid-cols-2 sm:divide-y-0 sm:pb-12 lg:grid-cols-4 lg:divide-x lg:pb-0">
     <?php foreach ($trust as $i => $item) : ?>
-      <li <?php echo pwd_reveal($i); ?> class="flex items-center gap-5 py-7 sm:py-8 lg:justify-center lg:py-6 short:lg:py-4 lg:px-6 lg:first:justify-start lg:first:pl-0 lg:last:justify-end lg:last:pr-0">
+      <li <?php echo pwd_reveal($i); ?> class="flex items-center gap-5 py-7 sm:py-8 lg:justify-center lg:py-6 short:lg:py-4 lg:px-6 lg:first:justify-start lg:first:pl-0 lg:last:justify-end lg:last:pr-28">
         <span class="flex size-14 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
           <?php echo pwd_icon($item['icon'], 'size-7 text-white'); ?>
         </span>

@@ -7,7 +7,7 @@
  */
 
 pwd_seo(
-  'Window & Door Specifications | Frame Depths & Options | Premium',
+  'Window & Door Specifications | Premium',
   'Frame depths, framing options, glazing and certifications for every Premium window and door, with detail drawings and installation guides to download.',
   '/professionals/specifications/'
 );

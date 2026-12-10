@@ -8,7 +8,7 @@
 
 pwd_seo(
   'Window & Door Finishes and Colors by Series | Premium',
-  'Compare exterior and interior colors for Zenith, Timeless, Serene, Elegance and Aluminum windows and doors, including anodized finishes and Blinds + Glass colors.',
+  'Compare exterior and interior colors for Zenith, Timeless, Serene, Elegance and Aluminum windows and doors, plus anodized and Blinds + Glass colors.',
   '/capabilities/finishes-colors/'
 );
 

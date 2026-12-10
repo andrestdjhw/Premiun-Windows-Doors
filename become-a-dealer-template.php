@@ -7,7 +7,7 @@
  */
 
 pwd_seo(
-  'Become a Premium Windows & Doors Dealer | Distributor Application',
+  'Become a Premium Dealer | Distributor Application',
   'Apply to become a Premium Windows & Doors dealer or distributor. Grow with a trusted manufacturing team committed to quality and long-term success.',
   '/professionals/become-a-dealer/'
 );

@@ -6,7 +6,7 @@
  */
 
 pwd_seo(
-  'Manufacturing & Performance Capabilities | Premium Windows & Doors',
+  'Manufacturing & Performance Capabilities | Premium',
   'In-house manufacturing in Corona, California, custom sizes, finishes, glass and hardware options, and performance backed by AAMA, NFRC and ASTM references.',
   '/capabilities/'
 );

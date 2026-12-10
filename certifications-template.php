@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Certification Documents | AAMA, NFRC & ASTM | Premium Windows & Doors',
+  'AAMA, NFRC & ASTM Certifications | Premium',
   'Download certification documents for Premium windows and doors and learn how AAMA, NFRC and ASTM references support code compliance.',
   '/resources/certifications/'
 );

@@ -61,7 +61,7 @@ $interval = 6000; // ms por proyecto
         >
           <div class="relative overflow-hidden rounded-sm bg-brand-900">
             <img
-              src="<?php echo esc_url(pwd_upload_sized($project['photos'][0], '1536x1152')); ?>"
+              src="<?php echo esc_url(pwd_project_photo($project['photos'][0])); ?>"
               alt="<?php echo esc_attr($project['title'] . ' with Premium windows'); ?>"
               loading="lazy"
               decoding="async"

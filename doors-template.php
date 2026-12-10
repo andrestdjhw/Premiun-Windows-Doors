@@ -8,7 +8,7 @@
  */
 
 pwd_seo(
-  'Custom Door Manufacturer in California | Premium Windows & Doors',
+  'Custom Door Manufacturer in California | Premium',
   'Explore custom patio, French swing, multi-slide and multi-fold doors for residential, commercial and multifamily projects.',
   '/doors/'
 );

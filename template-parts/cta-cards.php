@@ -2,6 +2,7 @@
 // Bloque final de CTAs en cards azules.
 // $args: title, ctas (array de label, text, href relativo al home).
 $block = wp_parse_args($args, array('title' => '', 'ctas' => array()));
+$block['ctas'] = pwd_filter_technical_links($block['ctas']);
 ?>
 <section class="bg-surface py-20 lg:py-24">
   <div class="site-container">

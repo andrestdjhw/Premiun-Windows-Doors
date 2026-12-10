@@ -1,7 +1,8 @@
 // Video de presentación del Home ([data-video-feature], template-parts/home/video.php).
-// - No descarga nada hasta acercarse a la sección (preload="none" + src asignado al entrar).
-// - Al entrar en pantalla: vista previa en silencio y en loop (el autoplay con sonido lo bloquean los navegadores).
-// - "Watch with sound": reinicia desde el principio con audio y controles nativos.
+// - No descarga nada hasta que la sección entra en pantalla (preload="none" + src asignado al verse).
+// - Al entrar en pantalla: vista previa en silencio y en loop con la versión ligera (720p) en todos los tamaños.
+// - "Watch with sound": reinicia desde el principio con audio y controles nativos; en desktop cambia a 1080p,
+//   así los 1080p solo se descargan si alguien decide ver el video.
 // - Al salir de pantalla se pausa; al terminar muestra la pantalla final.
 const MOBILE_QUERY = "(max-width: 767px)"
 
@@ -17,9 +18,11 @@ function setup(root) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   let withSound = false
 
-  const load = () => {
-    if (video.src) return
-    video.src = window.matchMedia(MOBILE_QUERY).matches ? root.dataset.srcMobile : root.dataset.srcDesktop
+  // full: versión para ver con sonido (1080p en desktop); si no, la vista previa ligera.
+  const load = (full = false) => {
+    const src = full && !window.matchMedia(MOBILE_QUERY).matches ? root.dataset.srcDesktop : root.dataset.srcMobile
+    if (video.getAttribute("src") === src) return
+    video.src = src
     video.preload = "auto"
   }
 
@@ -32,7 +35,7 @@ function setup(root) {
   }
 
   const playWithSound = () => {
-    load()
+    load(true)
     withSound = true
     end.hidden = true
     play.classList.add("pointer-events-none", "opacity-0")
@@ -60,8 +63,7 @@ function setup(root) {
 
   if (!("IntersectionObserver" in window)) return
 
-  // Precarga un poco antes de llegar; reproduce/pausa según visibilidad.
-  new IntersectionObserver(([entry]) => entry.isIntersecting && load(), { rootMargin: "400px 0px" }).observe(root)
+  // Carga y reproduce al verse (no antes, para no descargar video que nadie ve); pausa al salir.
   new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
